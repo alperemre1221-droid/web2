@@ -2,7 +2,7 @@
 Kitap ekleme, listeleme, düzenleme ve silme (CRUD). Node.js + SQLite, ek paket gerekmez.
 
 ## Çalıştırma
-`node server.js` sonra http://localhost:3000
+Node.js (güncel LTS) kurulu olmalı. `node server.js` sonra http://localhost:3000
 
 ## İşlevsellik testi
 | Test | Beklenen | Sonuç |

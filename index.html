@@ -1,0 +1,38 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kütüphane</title>
+<style>
+body{font-family:system-ui,sans-serif;max-width:760px;margin:auto;padding:1rem;background:#f4f7f6;color:#17302b}
+h1{border-bottom:6px solid #1f6f5c}form{display:flex;flex-wrap:wrap;gap:.5rem}
+input,button{font:inherit;padding:.5rem;border:1px solid #9bb5ae;border-radius:4px}button{background:#1f6f5c;color:#fff;cursor:pointer}
+.wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;margin-top:1rem}td,th{text-align:left;padding:.5rem;border-bottom:1px solid #cdddd8}
+</style></head><body><h1>Kütüphane kitapları</h1>
+<form id="f"><input id="ad" placeholder="Kitap adı" required><input id="yazar" placeholder="Yazar" required>
+<input id="stok" type="number" min="0" placeholder="Stok" required><button>Kaydet</button><button type="reset">Vazgeç</button></form>
+<p id="msg" role="status"></p><div class="wrap"><table><thead><tr><th>Kitap</th><th>Yazar</th><th>Stok</th><th>İşlem</th></tr></thead><tbody id="t"></tbody></table></div>
+<script>
+const $ = x => document.getElementById(x), alanlar = ['ad','yazar','stok'];
+let id = null;
+async function api(url, method='GET', data) {
+  const r = await fetch(url, {method, body: data && JSON.stringify(data)});
+  const j = await r.json();
+  $('msg').textContent = j.hata || '';
+  return r.ok ? j : null;
+}
+async function liste() {
+  const rows = await api('/api/kitap'); $('t').textContent = '';
+  for (const k of rows) {
+    const tr = $('t').insertRow();
+    for (const a of alanlar) tr.insertCell().textContent = k[a];
+    const c = tr.insertCell();
+    const btn = (yazi, fn) => { const b = document.createElement('button'); b.textContent = yazi; b.onclick = fn; c.append(b, ' '); };
+    btn('Düzenle', () => { id = k.id; for (const a of alanlar) $(a).value = k[a]; });
+    btn('Sil', async () => { if (confirm(k.ad + ' silinsin mi?') && await api('/api/kitap/' + k.id, 'DELETE')) { $('f').reset(); liste(); } });
+  }
+}
+$('f').onreset = () => id = null;
+$('f').onsubmit = async e => {
+  e.preventDefault();
+  const data = {ad: $('ad').value, yazar: $('yazar').value, stok: Number($('stok').value)};
+  if (await api('/api/kitap' + (id ? '/' + id : ''), id ? 'PUT' : 'POST', data)) { $('f').reset(); liste(); }
+};
+liste();
+</script></body></html>

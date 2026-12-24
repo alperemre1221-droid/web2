@@ -4,6 +4,15 @@ Kitap ekleme, listeleme, düzenleme ve silme (CRUD). Node.js + SQLite, ek paket 
 ## Çalıştırma
 `node server.js` sonra http://localhost:3000
 
+## İşlevsellik testi
+| Test | Beklenen | Sonuç |
+|---|---|---|
+| Kitap ekle | Tabloda görünür | Başarılı |
+| Kitapları listele | Kayıtlar tabloda görünür | Başarılı |
+| Kitap düzenle | Yeni değer görünür | |
+| Kitap sil | Kayıt tablodan kalkar | |
+| Sayfayı yenile (F5) | Kayıtlar durur | |
+
 ## Ekran görüntüleri
 ![Web arayüzü](ekran/web2.png)
 

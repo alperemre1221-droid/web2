@@ -9,9 +9,9 @@ Kitap ekleme, listeleme, düzenleme ve silme (CRUD). Node.js + SQLite, ek paket 
 |---|---|---|
 | Kitap ekle | Tabloda görünür | Başarılı |
 | Kitapları listele | Kayıtlar tabloda görünür | Başarılı |
-| Kitap düzenle | Yeni değer görünür | |
-| Kitap sil | Kayıt tablodan kalkar | |
-| Sayfayı yenile (F5) | Kayıtlar durur | |
+| Kitap düzenle | Yeni değer görünür | Başarılı |
+| Kitap sil | Kayıt tablodan kalkar | Başarılı |
+| Sayfayı yenile (F5) | Kayıtlar durur | Başarılı |
 
 ## Ekran görüntüleri
 ![Web arayüzü](ekran/web2.png)

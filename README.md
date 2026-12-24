@@ -9,5 +9,3 @@ Kitap ekleme, listeleme, düzenleme ve silme (CRUD). Node.js + SQLite, ek paket 
 
 ## Ekip üyeleri
 - Alper Emre Cesur
-
-- Co-authored-by: Claude <noreply@anthropic.com>

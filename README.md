@@ -12,7 +12,7 @@ Kitap ekleme, listeleme, düzenleme ve silme (CRUD). Node.js + SQLite, ek paket 
 | Kitap sil | | | |
 
 ## Ekran görüntüleri
-ekran/ klasörüne ekleyin.
+![Web arayüzü](ekran/web2.png)
 
 ## Ekip üyeleri
 - Alper Emre Cesur
